@@ -67,7 +67,38 @@ impl PartSolver for State {
     }
 
     fn part2(&self) -> Output {
-        Output::Todo
+        let mut total: u64 = 0;
+
+        for (start, end) in self.ranges.iter().copied() {
+            'outer: for number in start..=end {
+                if number < 10 {
+                    continue;
+                }
+
+                let number_len = number.ilog10() + 1;
+
+                for times in 2.. {
+                    let seq_len = number_len.div_ceil(times);
+
+                    if !number_len.is_multiple_of(times) {
+                        continue;
+                    }
+
+                    let mask: u64 = (0..times).map(|i| 10_u64.pow(i * seq_len as u32)).sum();
+
+                    if number % mask == 0 {
+                        total += number;
+                        continue 'outer;
+                    }
+
+                    if seq_len == 1 {
+                        continue 'outer;
+                    }
+                }
+            }
+        }
+
+        total.into()
     }
 }
 
@@ -86,12 +117,14 @@ mod tests {
     );
     solution!(p1, p1_solution, 44854383294_u64);
 
-    // example!(
-    //     p2,
-    //     p2_example_1,
-    //     "",
-    //     0
-    // );
+    example!(
+        p2,
+        p2_example_1,
+        "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,
+1698522-1698528,446443-446449,38593856-38593862,565653-565659,
+824824821-824824827,2121212118-2121212124",
+        4174379265_u64
+    );
 
-    // solution!(p2, p2_solution, 0);
+    solution!(p2, p2_solution, 55647141923_u64);
 }
