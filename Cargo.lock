@@ -1254,6 +1254,7 @@ name = "solutions_2025"
 version = "0.1.0"
 dependencies = [
  "common_v2",
+ "fxhash",
  "miette",
  "serde",
  "serde_json",
