@@ -207,7 +207,7 @@ pub fn solve(input: &[u8]) -> (String, String) {
         let handle = std::thread::spawn(move || {
             let max = max_geodes(32, State::default(), &blueprint);
             geodes
-                .fetch_update(
+                .try_update(
                     std::sync::atomic::Ordering::SeqCst,
                     std::sync::atomic::Ordering::SeqCst,
                     |v| Some(v * max),

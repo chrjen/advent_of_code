@@ -128,7 +128,7 @@ mod tokens {
             let result = buf.parse();
             match result {
                 Ok(n) => n,
-                Err(_) => panic!("failed to parse '{}' to u16", &buf),
+                Err(_) => panic!("failed to parse '{}' to u16", buf),
             }
         }
 
@@ -430,7 +430,7 @@ pub fn solve(input: &[u8]) -> (String, String) {
                             return *signal;
                         }
                         let Some(s) = statements.get(ident) else {
-                            panic!("no statements evaluates to {}", &ident)
+                            panic!("no statements evaluates to {}", ident)
                         };
                         eval_statement(s, statements, wires);
                         *wires.get(ident).unwrap()

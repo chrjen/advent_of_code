@@ -32,7 +32,7 @@ fn brute_force(
         for combination in operation_combinations {
             let result = args_iter
                 .clone()
-                .zip(combination.into_iter())
+                .zip(combination)
                 .fold(*initial, |acc, (arg, op)| op(acc, *arg));
 
             if *target == result {

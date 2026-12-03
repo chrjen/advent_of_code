@@ -94,20 +94,20 @@ fn run_specific_day(solutions: &[Option<Solution>], day: u32, path: Option<PathB
                 // Read input from stdin.
                 let result = io::stdin().read_to_end(&mut buf);
                 if result.is_err() {
-                    println!("failed to read input file '{}'", &path.to_string_lossy());
+                    println!("failed to read input file '{}'", path.to_string_lossy());
                     exit(1);
                 }
             } else {
                 // Read input from file.
                 let file = File::open(&path);
                 if file.is_err() {
-                    println!("failed to open input file '{}'", &path.to_string_lossy());
+                    println!("failed to open input file '{}'", path.to_string_lossy());
                     exit(1);
                 }
 
                 let result = file.unwrap().read_to_end(&mut buf);
                 if result.is_err() {
-                    println!("failed to read input file '{}'", &path.to_string_lossy());
+                    println!("failed to read input file '{}'", path.to_string_lossy());
                     exit(1);
                 }
             }
