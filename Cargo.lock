@@ -157,6 +157,7 @@ dependencies = [
  "solutions_2022",
  "solutions_2023",
  "solutions_2024",
+ "solutions_2026",
 ]
 
 [[package]]
@@ -1259,6 +1260,20 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
+]
+
+[[package]]
+name = "solutions_2026"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "fxhash",
+ "itertools 0.10.5",
+ "nalgebra",
+ "nom",
+ "rayon",
+ "regex",
+ "rstest 0.23.0",
 ]
 
 [[package]]
